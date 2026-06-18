@@ -2,33 +2,115 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Cricket Scoreboard</title>
+<title>Cricket Live Scoreboard</title>
+
 <style>
 body{
+margin:0;
+background:transparent;
+font-family:Arial, sans-serif;
+}
+
+.scoreboard{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+width:95%;
+max-width:1200px;
 background:#111;
 color:white;
-font-family:Arial;
-padding:20px;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 0 20px rgba(0,0,0,.5);
 }
-.score{
-font-size:50px;
-color:#00ff88;
+
+.top{
+display:flex;
+justify-content:space-between;
+padding:15px 20px;
+background:#1a1a1a;
 }
+
 .team{
-font-size:30px;
+font-size:28px;
+font-weight:bold;
+}
+
+.score{
+font-size:42px;
+color:#00ff88;
+font-weight:bold;
+}
+
+.middle{
+display:flex;
+justify-content:space-between;
+padding:12px 20px;
+background:#222;
+font-size:22px;
+}
+
+.bottom{
+padding:12px 20px;
+background:#000;
+display:flex;
+justify-content:space-between;
+font-size:18px;
+}
+
+.highlight{
+color:#ffd700;
 font-weight:bold;
 }
 </style>
 </head>
+
 <body>
 
-<div class="team">TEAM A</div>
-<div class="score">120/3</div>
-<div>15.2 Overs</div>
+<div class="scoreboard">
 
-<br>
+<div class="top">
 
-<div>Need 45 Runs in 28 Balls</div>
+<div>
+<div class="team">IND</div>
+<div class="score">185/4</div>
+<div>18.3 Overs</div>
+</div>
+
+<div style="text-align:right">
+<div class="team">AUS</div>
+<div class="score">184/8</div>
+<div>20 Overs</div>
+</div>
+
+</div>
+
+<div class="middle">
+<div>
+🏏 Rohit Sharma* 82 (48)
+</div>
+
+<div>
+🏏 Kohli 51 (33)
+</div>
+
+<div>
+🎯 Starc 2/34
+</div>
+</div>
+
+<div class="bottom">
+<div class="highlight">
+Need 0 Runs in 9 Balls
+</div>
+
+<div>
+CRR 10.0 | RRR 0.0
+</div>
+</div>
+
+</div>
 
 </body>
 </html>
