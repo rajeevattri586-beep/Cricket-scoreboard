@@ -1,116 +1,17 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<title>Cricket Live Scoreboard</title>
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-<style>
-body{
-margin:0;
-background:transparent;
-font-family:Arial, sans-serif;
-}
+// Replace with your Firebase project's custom web app credentials
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "cricket-scoreboard-8a198.firebaseapp.com",
+  projectId: "cricket-scoreboard-8a198",
+  storageBucket: "cricket-scoreboard-8a198.appspot.com",
+  messagingSenderId: "303780820431",
+  appId: "YOUR_APP_ID"
+};
 
-.scoreboard{
-position:fixed;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-width:95%;
-max-width:1200px;
-background:#111;
-color:white;
-border-radius:12px;
-overflow:hidden;
-box-shadow:0 0 20px rgba(0,0,0,.5);
-}
-
-.top{
-display:flex;
-justify-content:space-between;
-padding:15px 20px;
-background:#1a1a1a;
-}
-
-.team{
-font-size:28px;
-font-weight:bold;
-}
-
-.score{
-font-size:42px;
-color:#00ff88;
-font-weight:bold;
-}
-
-.middle{
-display:flex;
-justify-content:space-between;
-padding:12px 20px;
-background:#222;
-font-size:22px;
-}
-
-.bottom{
-padding:12px 20px;
-background:#000;
-display:flex;
-justify-content:space-between;
-font-size:18px;
-}
-
-.highlight{
-color:#ffd700;
-font-weight:bold;
-}
-</style>
-</head>
-
-<body>
-
-<div class="scoreboard">
-
-<div class="top">
-
-<div>
-<div class="team">IND</div>
-<div class="score">185/4</div>
-<div>18.3 Overs</div>
-</div>
-
-<div style="text-align:right">
-<div class="team">AUS</div>
-<div class="score">184/8</div>
-<div>20 Overs</div>
-</div>
-
-</div>
-
-<div class="middle">
-<div>
-🏏 Rohit Sharma* 82 (48)
-</div>
-
-<div>
-🏏 Kohli 51 (33)
-</div>
-
-<div>
-🎯 Starc 2/34
-</div>
-</div>
-
-<div class="bottom">
-<div class="highlight">
-Need 0 Runs in 9 Balls
-</div>
-
-<div>
-CRR 10.0 | RRR 0.0
-</div>
-</div>
-
-</div>
-
-</body>
-</html>
+const app = initializeApp(firebaseConfig);
+export const db = getFirestore(app);
+export { doc, setDoc, onSnapshot };
+u
